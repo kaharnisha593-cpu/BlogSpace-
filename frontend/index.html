@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BlogSpace is a community for discovering stories, sharing ideas and connecting with writers.">
+    <title>BlogSpace — Stories Worth Sharing</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="features.css">
+</head>
+
+<body>
+
+    <div class="announcement">
+        A space for curious minds. <span>Discover something new today.</span>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">blogspace<span>.</span></a>
+
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="#discover">Discover</a>
+            <a href="#categories">Categories</a>
+
+            <!-- New feature links -->
+            <a href="trending.html">Trending</a>
+            <a href="bookmarks.html">Bookmarks</a>
+            <a href="profile.html" id="profileLink">Profile</a>
+            <a href="admin.html" id="adminLink">Admin</a>
+
+            <button type="button" id="themeToggle" class="theme-toggle">
+                ☾ Dark
+            </button>
+
+            <a href="login.html" id="loginLink" class="login-link">Log in</a>
+
+            <a href="create-post.html" id="createLink" class="write-btn" style="display:none;">
+                ＋ Write a story
+            </a>
+
+            <button id="logoutBtn" class="logout-btn" style="display:none;">
+                Log out
+            </button>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-label">
+                    <span class="live-dot"></span>
+                    A COMMUNITY OF IDEAS
+                </div>
+
+                <h1>Every story has<br>the power to <em>inspire.</em></h1>
+
+                <p class="hero-description">
+                    Discover fresh perspectives, explore fascinating ideas
+                    and share your own stories with a community of curious minds.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#discover" class="btn-primary">Explore stories <span>→</span></a>
+                    <a href="login.html" class="btn-outline" id="joinBtn">Join our community</a>
+                </div>
+
+                <div class="hero-trust">
+                    <div class="avatar-stack">
+                        <span>W</span><span>R</span><span>A</span><span>S</span>
+                    </div>
+                    <p>A growing community of writers and readers</p>
+                </div>
+            </div>
+
+            <div class="hero-art">
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900&auto=format&fit=crop"
+                         alt="Writer working on a story">
+
+                    <div class="image-caption">
+                        <span>THE ART OF STORYTELLING</span>
+                        <strong>Ideas become stories.<br>Stories become connections.</strong>
+                    </div>
+                </div>
+
+                <div class="floating-note">
+                    <span class="note-icon">✦</span>
+                    <div>
+                        <strong>Your voice matters.</strong>
+                        <small>Share what inspires you.</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="stats-bar">
+            <div class="stat">
+                <strong id="blogCount">0</strong>
+                <span>Published stories</span>
+            </div>
+
+            <div class="stat">
+                <strong id="authorCount">0</strong>
+                <span>Creative authors</span>
+            </div>
+
+            <div class="stat">
+                <strong>7+</strong>
+                <span>Topics to explore</span>
+            </div>
+
+            <div class="stat">
+                <strong>∞</strong>
+                <span>Ideas to discover</span>
+            </div>
+        </section>
+
+        <!-- FEATURED -->
+        <section class="featured-section">
+            <div class="section-top">
+                <div>
+                    <span class="section-kicker">EDITOR'S SPOTLIGHT</span>
+                    <h2>A story worth your time.</h2>
+                    <p>Discover a featured perspective from our writers.</p>
+                </div>
+            </div>
+
+            <div id="featuredBlog" class="featured-placeholder">
+                <div class="featured-placeholder-icon">✦</div>
+                <div>
+                    <h3>Your next favourite story is waiting.</h3>
+                    <p>Published articles will appear here.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="category-section" id="categories">
+            <div class="section-top">
+                <div>
+                    <span class="section-kicker">FIND YOUR INTEREST</span>
+                    <h2>Explore by category</h2>
+                    <p>There is always something interesting to discover.</p>
+                </div>
+            </div>
+
+            <div class="category-list" id="categoryList">
+                <button class="category-chip selected" data-category="All">✦ All stories</button>
+                <button class="category-chip" data-category="Technology">💻 Technology</button>
+                <button class="category-chip" data-category="Education">📚 Education</button>
+                <button class="category-chip" data-category="Lifestyle">☀️ Lifestyle</button>
+                <button class="category-chip" data-category="Travel">🌍 Travel</button>
+                <button class="category-chip" data-category="Health">🌿 Health</button>
+                <button class="category-chip" data-category="Business">💼 Business</button>
+                <button class="category-chip" data-category="General">✍️ General</button>
+            </div>
+        </section>
+
+        <!-- BLOGS -->
+        <section class="stories-section" id="discover">
+
+            <div class="stories-heading">
+                <div>
+                    <span class="section-kicker">THE BLOGSPACE JOURNAL</span>
+                    <h2>Explore the latest stories<span>.</span></h2>
+                    <p>Fresh thoughts, useful knowledge and inspiring perspectives.</p>
+                </div>
+
+                <div class="sort-control">
+                    <label for="sortSelect">Sort by</label>
+                    <select id="sortSelect">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="az">Title A–Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="search-row">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="searchInput"
+                           placeholder="Search stories, topics or ideas...">
+                    <button id="clearSearch" type="button">Clear</button>
+                </div>
+
+                <span id="resultCount" class="result-count">Loading stories...</span>
+            </div>
+
+            <div id="blogContainer" class="blog-grid">
+                <div class="loading-card">Discovering stories...</div>
+            </div>
+
+            <div id="emptyState" class="empty-state" style="display:none;">
+                <div class="empty-icon">✍</div>
+                <h3>No stories found</h3>
+                <p>Try another search or choose a different category.</p>
+                <button id="resetFilters" class="btn-primary">Show all stories</button>
+            </div>
+
+        </section>
+
+        <!-- CALL TO ACTION -->
+        <section class="writer-cta">
+            <div class="cta-decoration">✦</div>
+
+            <div>
+                <span class="section-kicker">YOUR STORY STARTS HERE</span>
+                <h2>Have an idea worth sharing?</h2>
+                <p>Turn your thoughts into stories. Inspire someone, teach something or simply express yourself.</p>
+            </div>
+
+            <a href="login.html" id="ctaWriteBtn" class="btn-light">
+                Start writing <span>→</span>
+            </a>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-main">
+
+                <div class="footer-about">
+                    <a href="index.html" class="logo footer-logo">blogspace<span>.</span></a>
+                    <p>A home for stories, ideas and people who believe that every voice deserves to be heard.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Explore</h4>
+                    <a href="#discover">Latest stories</a>
+                    <a href="#categories">Categories</a>
+                    <a href="trending.html">Trending stories</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Community</h4>
+                    <a href="login.html">Create account</a>
+                    <a href="create-post.html">Write a story</a>
+                    <a href="bookmarks.html">Saved stories</a>
+                    <a href="profile.html">My profile</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>About</h4>
+                    <a href="about.html">About BlogSpace</a>
+                    <a href="contact.html">Contact us</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 BlogSpace. Made for people who love stories.</p>
+                <a href="index.html">Back to top ↑</a>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="features.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Blog - BlogSpace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">BlogSpace.</a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <button id="logoutBtn" class="nav-button">Logout</button>
+    </div>
+</nav>
+
+<main class="page-container">
+
+    <div class="form-card">
+
+        <h1 id="pageTitle">Create New Blog</h1>
+
+        <form id="blogForm">
+
+            <div class="form-group">
+                <label for="title">Blog Title</label>
+                <input type="text" id="title"
+                    class="form-control"
+                    placeholder="Enter your blog title"
+                    required maxlength="150">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Short Description</label>
+                <textarea id="description"
+                    class="form-control"
+                    placeholder="Write a short description"
+                    required maxlength="300"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="content">Blog Content</label>
+                <textarea id="content"
+                    class="form-control"
+                    placeholder="Write your blog here..."
+                    required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Image URL (optional)</label>
+                <input type="url" id="image"
+                    class="form-control"
+                    placeholder="https://example.com/image.jpg">
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category</label>
+
+                <select id="category" class="form-control">
+                    <option value="General">General</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Education">Education</option>
+                    <option value="Lifestyle">Lifestyle</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Health">Health</option>
+                    <option value="Business">Business</option>
+                </select>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                Publish Blog
+            </button>
+
+            <p id="message" class="message"></p>
+
+        </form>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 BlogSpace.</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+
+const API_URL = 'http://localhost:5000/api';
+
+const token = localStorage.getItem('blogToken');
+
+const params = new URLSearchParams(window.location.search);
+const editId = params.get('id');
+
+const form = document.getElementById('blogForm');
+const message = document.getElementById('message');
+const submitBtn = document.getElementById('submitBtn');
+
+if (!token) {
+    alert('Please login first.');
+    window.location.href = 'login.html';
+}
+
+// Logout
+document.getElementById('logoutBtn').addEventListener('click', () => {
+
+    localStorage.removeItem('blogToken');
+    localStorage.removeItem('blogUser');
+
+    window.location.href = 'index.html';
+
+});
+
+// Load existing blog for editing
+async function loadBlogForEdit() {
+
+    if (!editId) return;
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/blogs/${encodeURIComponent(editId)}`
+        );
+
+        const blog = await response.json();
+
+        if (!response.ok) {
+            throw new Error(blog.message || 'Unable to load blog');
+        }
+
+        const user = JSON.parse(
+            localStorage.getItem('blogUser') || 'null'
+        );
+
+        if (!user || user.id !== blog.author?._id) {
+            throw new Error('You cannot edit this blog.');
+        }
+
+        document.getElementById('pageTitle').textContent = 'Edit Blog';
+
+        submitBtn.textContent = 'Update Blog';
+
+        document.getElementById('title').value = blog.title;
+        document.getElementById('description').value = blog.description;
+        document.getElementById('content').value = blog.content;
+        document.getElementById('image').value = blog.image || '';
+        document.getElementById('category').value = blog.category || 'General';
+
+    } catch (error) {
+
+        message.textContent = error.message;
+        message.style.color = 'red';
+        submitBtn.disabled = true;
+
+    }
+
+}
+
+// Publish or update blog
+form.addEventListener('submit', async (event) => {
+
+    event.preventDefault();
+
+    const blogData = {
+
+        title: document.getElementById('title').value.trim(),
+
+        description: document.getElementById('description').value.trim(),
+
+        content: document.getElementById('content').value.trim(),
+
+        image: document.getElementById('image').value.trim(),
+
+        category: document.getElementById('category').value
+
+    };
+
+    if (!blogData.title || !blogData.description || !blogData.content) {
+
+        message.textContent = 'Please fill in all required fields.';
+        message.style.color = 'red';
+
+        return;
+
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Publishing...';
+
+    message.textContent = 'Please wait...';
+    message.style.color = 'blue';
+
+    try {
+
+        const response = await fetch(
+
+            editId
+                ? `${API_URL}/blogs/${encodeURIComponent(editId)}`
+                : `${API_URL}/blogs`,
+
+            {
+
+                method: editId ? 'PUT' : 'POST',
+
+                headers: {
+
+                    'Content-Type': 'application/json',
+
+                    'Authorization': `Bearer ${token}`
+
+                },
+
+                body: JSON.stringify(blogData)
+
+            }
+
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(result.message || 'Something went wrong');
+
+        }
+
+        alert(
+            editId
+                ? 'Blog updated successfully!'
+                : 'Blog published successfully!'
+        );
+
+        window.location.href = 'index.html';
+
+    } catch (error) {
+
+        message.textContent = error.message;
+        message.style.color = 'red';
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = editId ? 'Update Blog' : 'Publish Blog';
+
+    }
+
+});
+
+// Load blog if editing
+if (token && editId) {
+
+    loadBlogForEdit();
+
+}
+
+</script>
+
+</body>
+</html>
