@@ -1,5 +1,5 @@
 
-const API = 'http://localhost:5000/api';
+const API = 'https://blogspace-ku81.onrender.com/api';
 
 let allBlogs = [];
 let selectedCategory = 'All';
