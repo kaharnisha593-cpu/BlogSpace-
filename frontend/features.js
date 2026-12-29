@@ -3,7 +3,7 @@
    BLOGSPACE - COMPLETE FEATURES.JS
 ========================================= */
 
-const FEATURE_API = 'http://localhost:5000/api';
+const FEATURE_API = 'https://blogspace-ku81.onrender.com/api';
 
 const featureToken = () => localStorage.getItem('blogToken');
 
